@@ -141,9 +141,7 @@ header .navbar li a:hover{
     letter-spacing: 4px;
 }
    
-/*section .apropos{
-    padding: 100px;
-}*/
+/*section à propos*/
 
 .row{
     position: relative;
@@ -160,6 +158,7 @@ header .navbar li a:hover{
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
+    /*background-color: #4A90E2;*/     /*xo*/
 }
 
 .row .col50:nth-child(2){
@@ -196,4 +195,419 @@ header .navbar li a:hover{
 
 .row .col50 .span{
     font-weight: 400;
+}
+/*FIN section à propos*/
+
+/*competence et attitude*/
+
+.skill .sections {
+	vertical-align: top;
+	display: inline-block;
+	width: 49.7%;
+    height: 50px;
+}
+
+.skill .sections:nth-child(2) {
+	margin-left: 43em;
+    margin-top: -50px;
+}
+
+.titre-sections{
+	font-size: 20px;
+	font-weight: 600;
+	margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.skill .titre-sections .list-card {
+	margin: 30px 0;
+}
+
+.sections .list-card .exp , .list-card div{
+	display: inline-block;
+	vertical-align: top;
+}
+
+.sections .list-card .exp{
+    margin-bottom: 20px;
+}
+
+.sections .list-card .exp {
+	margin-right: 15px;
+	color: #4A90E2;
+	font-weight: 600;
+	width: 100px;
+}
+
+.sections .list-card{
+    margin-bottom: 20px;
+}
+
+.sections .list-card div {
+	width: 70%;
+}
+
+.sections .list-card h3 {
+	font-size: 20px;
+	font-weight: 600;
+	color: #5B6A9A;
+	line-height: 26px;
+	margin-bottom: 8px;
+}
+
+.sections .list-card div span {
+	font-size: 16px;
+	color: #000C;
+	line-height: 22px;
+}
+
+.container {
+	max-width: 1200px;
+	margin: 0 10% 0 ;
+
+	width: 100%;
+	padding: 0;
+}
+
+/* FIN competence et attitude*/
+
+/*section competence et attitude : partie 2 - domaine de compentence*/
+
+.cards{
+    position: relative;
+	max-width: 1120px;
+	display: block;
+	margin-top: 800px;
+    justify-content: space-evenly;
+    margin-bottom: 10px;
+    
+}
+
+.card{
+	width: 47.9%;
+	height: 200px;
+	background-color: #EEF0F7;
+	display: inline-block;
+	margin: 7px 5px;
+	vertical-align: top;
+	border-radius: 10px;
+	text-align: center;
+	padding-top: 50px
+}
+
+.card-active , .card:hover{
+	transform: scale(1.02);
+	transition: 0.5s;
+	background-color: #fff;
+	box-shadow: 0px 5px 50px -8px #ddd;
+	cursor: pointer;
+}
+
+
+.skill-level {
+	display: inline-block;
+	max-width: 160px;
+}
+
+.skill-level span {
+	font-size: 35px;
+	font-weight: 300;
+	color: #5B6A9A;
+	vertical-align: top;
+}
+
+.skill-level h2 {
+	font-size: 95px;
+	font-weight: 300;
+	display: inline-block;
+	vertical-align: top;
+	color: #5B6A9A;
+	letter-spacing: -5px;
+}
+
+.skill-meta {
+	vertical-align: top;
+	display: inline-block;
+	max-width: 300px;
+	text-align: left;
+	margin-top: 15px;
+	margin-left: 15px;
+}
+
+.skill-meta h3 {
+	font-size: 20px;
+	font-weight: 800;
+	color: #5B6A9A;
+	margin-bottom: 5px;
+}
+
+.skill-meta span{
+	color: #000;
+	line-height: 20px;
+	font-size: 16px;
+}
+
+.cards .titre-sections:nth-child(1){
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+/* FIN section competence et attitude : partie 2 - domaine de compentence*/
+
+/* ---- Timeline elements ---- */
+.timeline{
+	list-style: none;
+	position: relative;
+	padding: 10px 0;
+	margin: 50px 0;
+}
+
+.timeline:before{
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: #2a4963;
+	top: 46%;
+}
+
+.timeline li {
+	position: relative;
+	margin: 50px 0;
+	display: inline-block;
+	width: 22%;
+	vertical-align: top;
+	margin-right: 2%;
+}
+
+.timeline li:nth-child(1) {
+	margin-left: 0;
+}
+
+.timeline li:last-child {
+	margin-right: 0;
+}
+
+.timeline .point {
+	position: absolute;
+	width: 8px;
+	height: 8px;
+	background: #4A90E2;
+	border-radius: 80%;
+	left: 50%;
+	top: 43%;
+	transform: translate(-50%, -50%);
+	z-index: 2;
+}
+
+.timeline .line {
+	position: absolute;
+	margin-left: 0;
+	left: 92%;
+	transform: translateX(-50%);
+	font-weight: 600;
+	font-size: 20px;
+	color: #000;
+	white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.timeline .description {
+	text-align: center;
+	margin-top: 100px;
+	font-weight: 600;
+	font-size: 16px;
+	color: #5B6A9A;
+}
+
+.timeline .date {
+	text-align: center;
+	display: block;
+	margin-top: 10px;
+	font-size: 14px;
+	color: #000;
+}
+
+/* ---- FIN Timeline elements ---- */
+
+/* ---- à propos de moi ---- */
+
+.img-arm img{
+    max-width: 500px;
+    height: auto; 
+}
+
+.list-passion{
+    /*background-color: #d87710;*/ 
+    margin-left: 3em;
+}
+
+.passion{
+    background-color: #EEF0F7;
+}
+/* ---- FIN à propos de moi ---- */
+
+/* ---- Mes references ---- */
+.titre-ref{
+    /*background-color: #d87710; /**/ 
+    display: flex;
+    width: 100%; 
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 40px;
+}
+
+.references .contenu-ref{
+    /*background-color: #9eb0ff; /**/
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    margin-bottom: 50px;
+    
+}
+
+.references .contenu-ref .box{
+    width: 300px;
+    margin: 20px;
+    border: 20px solid #fff;
+    border-radius: 15px;
+	box-shadow: 0px 5px 50px -8px #ddd;
+}
+
+.references .contenu-ref .box .imbox{
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.references .contenu-ref .box .imbox img{
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.references .contenu-ref .box .text-box{
+    text-align: center;
+    font-weight: 300px;
+    color: #111;
+}
+
+.references .contenu-ref .box .text-box h3{
+    font-weight: 100px;
+    font-size: 1em;
+}
+
+/* ---- FIN Mes references ---- */
+
+/* ---- contact ---- */
+
+.contact{
+    background-image: url(./images/mail2.png);
+    background-size: cover;
+    width: 100%;
+    height: 800px;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.contact .titre-ref{
+    
+}
+
+.contactform{
+    padding: 75px 50px;
+    /*background-color: #d87710; /**/ 
+    background: #fff;
+    box-shadow: 5px 15px 50px rgba(0,0,0, 0.8);
+    max-width: 500px;
+    margin-top: 50px;
+    justify-content: center;
+    align-items: center;
+    margin-left: 33%;
+
+}
+
+.contactform .inputboite{
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.contactform h3{
+    color: #111;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.contactform .inputboite input,
+.contactform .inputboite textarea{
+    width: 100%;
+    border: 1px solid #555;
+    padding: 10px;
+    color: #111;
+    outline: none;
+    font-size: 16px;
+    font-weight: 300;
+    resize: none;
+}
+
+.contactform .inputboite input[type="submit"]{
+    font-size: 1em;
+    font-weight: 700;
+    color: #fff;
+    background: #fb911f;
+    display: inline-block;
+    cursor: pointer;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    outline: none;
+    border: none;
+    transition: 0.5s;
+}
+
+/* ---- FIN contact ---- */
+
+.copyright{
+    padding: 20px 40px;
+    border-top: 2px solid rgba(0,0,0, 0.1);
+    background: rgba(228,222,222,);
+    text-align: center;
+}
+
+.copyright p:nth-child(1){
+    color: #333;
+}
+
+.copyright a{
+    color: #fb911f;
+    text-decoration: none;
+    font-weight: 600;
+    font-style: italic;
+}
+
+header.sticky{
+    background: #fff;
+    padding: 10px 10px;
+    box-shadow: 0px 5px 20px rgba(0,0,0, 0.05);
+}
+
+header.sticky .logo{
+    color: #000;
+}
+
+header.sticky .navbar li a{
+    color: #000;
+}
+
+header.sticky li a:hover{
+    color: #fb911f;
+    border-bottom: 2px solid #fb911f;
 }
