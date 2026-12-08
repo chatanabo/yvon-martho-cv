@@ -234,9 +234,10 @@ new IntersectionObserver((entrees, obs) => {
 const metiers = [
     'Référent Digital',
     'Chef de projet digital',
-    'Graphiste designer',
+    'Growth Manager',
+    'Graphique designer',
     'Digital Brand Manager',
-    'Futur Développeur Data IA'
+    'Vibe Développeur IA'
 ];
 const zone = document.getElementById('typewriter');
 let iMot = 0;        // index du mot en cours dans le tableau
