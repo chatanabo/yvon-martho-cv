@@ -1,454 +1,395 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+    =====================================================================
+    CV YVON MARTHO — STRUCTURE HTML
+    ---------------------------------------------------------------------
+    📚 Ce site est fait de 3 fichiers qui ont chacun un rôle :
+       • index.html → le CONTENU et sa structure (ce fichier)
+       • style.css  → l'APPARENCE (couleurs, tailles, mise en page, animations CSS)
+       • script.js  → le COMPORTEMENT (menu burger, animations au scroll, formulaire…)
+
+    💡 Astuces de lecture :
+       • class="reveal"       → l'élément apparaîtra en glissant quand on scrolle jusqu'à lui
+       • data-reveal="left"   → direction de l'apparition (left, right, zoom)
+       • class="stagger"      → ses enfants apparaissent l'un après l'autre (cascade)
+       • id="…"               → sert d'ancre pour le menu (href="#apropos") ou au JS
+    =====================================================================
+-->
+<html lang="fr"> <!-- lang="fr" : aide Google et les lecteurs d'écran à prononcer en français -->
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> <!-- permet d'afficher les accents correctement -->
+
+    <!-- ⚠️ LIGNE INDISPENSABLE POUR LE RESPONSIVE :
+         elle dit au téléphone "affiche la page à la largeur réelle de l'écran",
+         sinon il affiche une version desktop rétrécie et illisible. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yvon Martho – Référent Digital, chef de projet digital, graphiste et aspirant développeur Data IA en Côte d'Ivoire.">
+    <title>Yvon Martho | Référent Digital</title>
+
+    <!-- Police Poppins (elle était déclarée dans le CSS mais jamais chargée) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
-    <title>Yvon Martho</title>
+
+    <!-- Petite ligne de JS exécutée TOUT DE SUITE (avant l'affichage) :
+         elle ajoute la classe "js" sur <html>. Le CSS s'en sert pour cacher
+         les éléments .reveal AVANT qu'ils s'affichent → pas de "flash".
+         Si le JS est désactivé, la classe n'existe pas et tout reste visible. -->
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <header>
-        <a href="#" class="logo"><span>Yvon</span> Martho</a>
-        <ul class="navbar">
-            <li><a href="#banniere">Accueil</a></li>
-            <li><a href="#apropos">À propos de moi</a></li>
-            <li><a href="#passion">Ma passion</a></li>
-            <li><a href="#references">Mes references</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <a href="https://calendly.com/blacksonyvon/15min" class="btn-consult">Reserver un appel de consultance</a>
-        </ul>
+
+    <!-- ================= ÉCRAN DE CHARGEMENT =================
+         Affiché ~1 seconde, puis il remonte (script.js ajoute la classe
+         "charge" sur <body>). Les animations de la bannière attendent
+         qu'il soit parti pour démarrer, sinon on ne les verrait pas. -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <p class="loader-logo"><span>Yvon</span> Martho</p>
+    </div>
+
+    <!-- Barre de progression de lecture (sa largeur suit le scroll, gérée en JS) -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- ================= EN-TÊTE =================
+         <header> reste fixé en haut. Quand on scrolle, le JS lui ajoute
+         la classe "sticky" → fond blanc + texte noir. -->
+    <header id="header">
+        <a href="#banniere" class="logo"><span>Yvon</span> Martho</a>
+
+        <!-- Bouton burger (visible seulement sur mobile/tablette).
+             Les 3 <span> sont les 3 barres ; en CSS elles se transforment en croix.
+             aria-expanded indique aux lecteurs d'écran si le menu est ouvert. -->
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navbar">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- <nav> = zone de navigation. Sur mobile c'est un panneau plein écran
+             caché à droite ; sur ordinateur, une simple ligne de liens. -->
+        <nav class="navbar" id="navbar">
+            <ul>
+                <li><a href="#banniere" class="nav-link">Accueil</a></li>
+                <li><a href="#apropos" class="nav-link">À propos de moi</a></li>
+                <li><a href="#passion" class="nav-link">Ma passion</a></li>
+                <li><a href="#references" class="nav-link">Mes références</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="https://calendly.com/blacksonyvon/15min" target="_blank" rel="noopener" class="btn-consult">Réserver un appel de consultance</a>
+        </nav>
     </header>
 
+    <!-- ================= BANNIÈRE (HERO) =================
+         3 blocs empilés verticalement :
+           1. .contenu      → titre + texte, en HAUT (au-dessus de la photo)
+           2. .hero-actions → les boutons, en BAS (sur la veste, pas le visage)
+           3. .scroll-down  → la petite souris animée
+         L'image de fond est définie en CSS (.banniere::before). -->
     <section class="banniere" id="banniere">
         <div class="contenu">
-            <h2>Détendez vous, je m'occupe de tout !</h2>
-            <p>Vous avez surement une belle idée, il ne vous reste plus que le <span>magicien</span> qui la fera apparaitre. <br> Vous savez quoi ? c'est votre jour de chance, decouvrez le ci-dessous... </p>
-            <a href="javascript:void(0)" class="btn1" onclick="telechargerCV()">Mon CV</a>
-            <a href="javascript:void(0)" class="btn2" onclick="telechargerPressBook()">Mon PRESSBOOK</a>
+            <!-- Un seul <h1> par page : c'est le titre principal (important pour Google).
+                 Chaque ligne a un <span> intérieur qui "sort d'une fente" (voir CSS .hero-line). -->
+            <h1 class="hero-title">
+                <span class="hero-line"><span>Détendez-vous,</span></span>
+                <span class="hero-line"><span>je m'occupe de tout !</span></span>
+            </h1>
+            <!-- Ce <span> est vide : script.js y écrit les métiers lettre par lettre.
+                 aria-live="polite" : un lecteur d'écran annonce le changement. -->
+            <p class="hero-role">
+                <span class="typewriter" id="typewriter" aria-live="polite"></span><span class="cursor">|</span>
+            </p>
+            <p class="hero-text">
+                Vous avez sûrement une belle idée, il ne vous reste plus que le <span>magicien</span> qui la fera apparaître.
+                Vous savez quoi ? C'est votre jour de chance, découvrez-le ci-dessous…
+            </p>
         </div>
+
+        <!-- L'attribut "download" fait télécharger le fichier au lieu de l'ouvrir.
+             (Avant, il fallait une fonction JS + confirm() pour ça.) -->
+        <div class="hero-actions">
+            <a href="./images/CV-YvonMartho-2026.pdf" download class="btn btn-orange">Mon CV</a>
+            <a href="./images/PRESSBOOK-YvonMartho-2026.pdf" download class="btn btn-bleu">Mon PRESSBOOK</a>
+        </div>
+
+        <a href="#apropos" class="scroll-down" aria-label="Descendre vers la section À propos"><span></span></a>
     </section>
 
-    <!-- section à propos -->
-
-    <section class="apropos" id="apropos">
-        <div class="row">
-            <div class="col50">
+    <!-- ================= À PROPOS =================
+         .container → centre et limite la largeur
+         .grid-2    → 1 colonne sur mobile, 2 colonnes à partir de 900px
+         Le texte arrive par la gauche, la photo par la droite (data-reveal). -->
+    <section class="apropos section" id="apropos">
+        <div class="container grid-2">
+            <div class="reveal" data-reveal="left">
                 <h2 class="titre-apropos"><span>À</span> propos de moi</h2>
-                <p class="span">
-                    <span>Référent Digital et aspirant Developpeur Data IA</span>, véritable couteau suisse du numérique,
-                    Alumni de la prestigieuse fabrique MTN ACADEMY by Simplon
-                    Côte d'Ivoire, je suis un passionné du Marketing, de la
-                    Communication digitale, de graphisme, de <span>code informatique</span> et
-                    de tout ce qui touche au numérique.
-                    J'aide les particuliers et professionnels dans leur transformation
-                    digitale, la pluridisciplinarité de mes formations me permet de mettre
-                    au mieux mes capacités en terme de gestion 360 de projet digital.
+                <p class="texte">
+                    <strong>Référent Digital et aspirant Développeur Data IA</strong>, véritable couteau suisse du numérique,
+                    Alumni de la prestigieuse fabrique MTN ACADEMY by Simplon Côte d'Ivoire, je suis un passionné du marketing,
+                    de la communication digitale, du graphisme, du <strong>code informatique</strong> et de tout ce qui touche au numérique.
+                </p>
+                <p class="texte">
+                    J'aide les particuliers et professionnels dans leur transformation digitale : la pluridisciplinarité
+                    de mes formations me permet de mettre au mieux mes capacités en termes de gestion 360 de projet digital.
                 </p>
             </div>
-            <div class="col50">
-                <div class="img">
-                    <img src="./images/TAILLE-moiaparibabi.png" alt="imgparibabi">
+            <div class="reveal" data-reveal="right">
+                <!-- loading="lazy" : l'image ne se charge que quand on s'en approche
+                     → page plus rapide. "alt" décrit l'image (accessibilité + SEO).
+                     💡 Piste d amélioration : convertir cette image PNG (1,5 Mo) en JPG/WebP pour un chargement plus rapide. -->
+                <div class="photo-cadre">
+                    <img src="./images/TAILLE-moiaparibabi.png" alt="Yvon Martho lors d'un évènement professionnel" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
 
-<!-- section competence et attitude -->
+    <!-- ================= EXPÉRIENCE & SAVOIR-ÊTRE =================
+         Avant : 2 blocs "inline-block" + margin-left: 43em → sur mobile le
+         2e bloc partait hors de l'écran et chevauchait le reste.
+         Maintenant : une grille (.grid-2) qui empile les blocs sur mobile. -->
+    <section class="skill section" id="skill">
+        <div class="container grid-2 align-start">
 
-    <section class="skill" id="skill">
+            <div class="sections">
+                <h2 class="titre-sections reveal">Mon expérience professionnelle en bref</h2>
 
-	<div class="container">
+                <!-- Une vraie liste <ul>/<li> : c'est sémantiquement une liste d'expériences.
+                     .stagger → chaque <li> apparaît 0,08 s après le précédent. -->
+                <ul class="exp-list stagger">
+                    <li class="list-card reveal"><span class="exp">+ 2 ans</span><div><h3>Consultant chef de projets</h3><span>Agence Cordia</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 7 mois</span><div><h3>Graphiste designer</h3><span>Liaison Africa</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 2 ans</span><div><h3>Graphiste designer</h3><span>Even Media Interactive CI</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 9 mois</span><div><h3>Référent Digital</h3><span>Simplon CI</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 3 mois</span><div><h3>Digital Brand Manager</h3><span>Personnalité politique</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 1 mois</span><div><h3>Chef de projet, graphiste designer</h3><span>Yhenin CI</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 1 mois</span><div><h3>Responsable infographie</h3><span>Ivoire Geek School</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 3 mois</span><div><h3>Développeur WordPress</h3><span>Great Event TV</span></div></li>
+                    <li class="list-card reveal"><span class="exp">+ 6 ans</span><div><h3>Digital Brand Manager</h3><span>We love Maracana (WLM)</span></div></li>
+                </ul>
+            </div>
 
-		<div class="sections">
-			<h2 class="titre-sections">Mon experience professionelle en bref</h2>
+            <div class="sections">
+                <h2 class="titre-sections reveal">Ma façon d'être</h2>
 
-			<div class="list-card">
-				<span class="exp">+ 2 ans</span>
-				<div>
-					<h3>Consultant chef de Projets</h3>
-					<span>Agence Cordia</span>
-				</div>
-			</div>
-			
-			<div class="list-card">
-				<span class="exp">+ 7 mois</span>
-				<div>
-					<h3>Graphique Designer</h3>
-					<span>Liaison Africa</span>
-				</div>
-			</div>	
-					
-			<div class="list-card">
-				<span class="exp">+ 2 ans</span>
-				<div>
-					<h3>Graphique Designer</h3>
-					<span>Even Media Interactive CI</span>
-				</div>
-			</div>
-
-            <div class="list-card">
-				<span class="exp">+ 9 mois</span>
-				<div>
-					<h3>Référent Digital</h3>
-					<span>Simplon CI</span>
-				</div>
-			</div>
-
-            <div class="list-card">
-				<span class="exp">+ 3 mois</span>
-				<div>
-					<h3>Digital Brand Manager</h3>
-					<span>Personnalité politique</span>
-				</div>
-			</div>
-
-            <div class="list-card">
-				<span class="exp">+ 1 mois</span>
-				<div>
-					<h3>Chef de projet, Graphique Designer</h3>
-					<span>Yhenin CI</span>
-				</div>
-			</div>
-
-            <div class="list-card">
-				<span class="exp">+ 1 mois</span>
-				<div>
-					<h3>Responsable Infographie</h3>
-					<span>Ivoire Geek School</span>
-				</div>
-			</div>
-
-            <div class="list-card">
-				<span class="exp">+ 3 mois</span>
-				<div>
-					<h3>Développeur Wordpress</h3>
-					<span>Great Event TV</span>
-				</div>
-			</div>
-
-            <div class="list-card">
-				<span class="exp">+ 6 years</span>
-				<div>
-					<h3>Digital Brand Manager</h3>
-					<span>We love Maracana (WLM)</span>
-				</div>
-			</div>
-		</div>
-
-		<div class="sections">
-				<h2 class="titre-sections">Ma façon d'être</h2>
-				
-				<div class="list-card">
-					<div>
-						<h3>Créatif et passionné</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-
-				<div class="list-card">
-					<div>
-						<h3>Sens d’écoute et d’analyse</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-                
-                <div class="list-card">
-					<div>
-						<h3>Forte Capacité d’adaptation</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-
-                <div class="list-card">
-					<div>
-						<h3>Esprit d’équipe & Autonome</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-
-                <div class="list-card">
-					<div>
-						<h3>Force de Propositions</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-
-                 <div class="list-card">
-					<div>
-						<h3>Grande attention aux détails</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-
-                 <div class="list-card">
-					<div>
-						<h3>Déontologie</h3>
-						<span>...........</span>
-					</div>
-				</div>	
-		</div>
-	</div>
+                <ul class="qualites stagger">
+                    <li class="qualite reveal"><span class="ico">✦</span>Créatif et passionné</li>
+                    <li class="qualite reveal"><span class="ico">✦</span>Sens d'écoute et d'analyse</li>
+                    <li class="qualite reveal"><span class="ico">✦</span>Forte capacité d'adaptation</li>
+                    <li class="qualite reveal"><span class="ico">✦</span>Esprit d'équipe &amp; autonome</li>
+                    <li class="qualite reveal"><span class="ico">✦</span>Force de propositions</li>
+                    <li class="qualite reveal"><span class="ico">✦</span>Grande attention aux détails</li>
+                    <li class="qualite reveal"><span class="ico">✦</span>Déontologie</li>
+                </ul>
+            </div>
+        </div>
     </section>
 
-<!-- section competence et attitude : partie 2 - domaine de compentence-->
+    <!-- ================= SUPER POUVOIRS =================
+         Chaque chiffre a la classe "counter" et un attribut data-target.
+         Le HTML affiche 0 ; script.js fait défiler 0 → data-target
+         quand la carte devient visible. -->
 
-    <section class="cartes" id="cartes">
+    <section class="cartes section" id="cartes">
+        <div class="container">
+            <h2 class="titre-sections centre reveal">Mes super pouvoirs pro</h2>
 
-        <div class="container cards">
-			
-			<h2 class="titre-sections">Mes super pouvoirs pro</h2>
-
-            <div class="card">
-                <div class="skill-level">
-                    <span>+</span>
-                    <h2>20</h2>
+            <div class="cards stagger">
+                <div class="card reveal" data-reveal="zoom">
+                    <div class="skill-level"><span>+</span><strong class="counter" data-target="20">0</strong></div>
+                    <div class="skill-meta">
+                        <h3>Management.</h3>
+                        <span>projets digitaux pilotés en 360 avec des délais et des budgets stricts</span>
+                    </div>
                 </div>
 
-                <div class="skill-meta">
-                    <h3>Management.</h3>
-                    <span>projets digitaux pilotés en 360 avec des delais et des bugets stricts</span>
-                </div>
-            </div>
-
-                
-            <div class="card">
-                <div class="skill-level">
-                    <h2>5</h2>
-                    <span>+</span>
+                <div class="card reveal" data-reveal="zoom">
+                    <div class="skill-level"><strong class="counter" data-target="5">0</strong><span>+</span></div>
+                    <div class="skill-meta">
+                        <h3>Marketing.</h3>
+                        <span>ans passés dans le marketing et la publicité digitale</span>
+                    </div>
                 </div>
 
-                <div class="skill-meta">
-                    <h3>Marketing.</h3>
-                    <span>ans passé dans le marketing et la publicité digitale</span>
-                </div>
-            </div>
-
-                
-            <div class="card">
-                <div class="skill-level">
-                    <h2>2</h2>
-                    <span>+</span>
+                <div class="card reveal" data-reveal="zoom">
+                    <div class="skill-level"><strong class="counter" data-target="2">0</strong><span>+</span></div>
+                    <div class="skill-meta">
+                        <h3>Comptabilité.</h3>
+                        <span>ans dans la comptabilité et la gestion d'entreprise</span>
+                    </div>
                 </div>
 
-                <div class="skill-meta">
-                    <h3>Comptabilité.</h3>
-                    <span>ans dans la comptabilité et la gestion d'entreprise</span>
+                <div class="card reveal" data-reveal="zoom">
+                    <div class="skill-level"><strong class="counter" data-target="3">0</strong><span>+</span></div>
+                    <div class="skill-meta">
+                        <h3>Développement.</h3>
+                        <span>projets de développement de site internet via CMS</span>
+                    </div>
                 </div>
             </div>
-
-
-            <div class="card">
-                <div class="skill-level">
-                    <h2>3</h2>
-                    <span>+</span>
-                </div>
-
-                <div class="skill-meta">
-                    <h3>Développement.</h3>
-                    <span>projets de developpement de site internet via CMS</span>
-                </div>
-            </div>
-	</div>
-
+        </div>
     </section>
 
-<!-- Mon parcours académique -->
+    <!-- ================= PARCOURS ACADÉMIQUE =================
+         <ol> = liste ORDONNÉE (l'ordre chronologique compte).
+         Verticale sur mobile, horizontale sur ordinateur (voir CSS section 12).
+         La ligne se "dessine" grâce à la classe .dessinee ajoutée en JS. -->
+    <section class="parcours section" id="parcours">
+        <div class="container">
+            <h2 class="titre-sections centre reveal">Parcours scolaire / Diplômes &amp; Certificats</h2>
 
-	<section>
+            <ol class="timeline" id="timeline">
+                <li class="reveal">
+                    <span class="point"></span>
+                    <p class="description">Baccalauréat A1</p>
+                    <span class="date">ST-CYRILLE Bingerville · 2012 | 2013</span>
+                </li>
+                <li class="reveal">
+                    <span class="point"></span>
+                    <p class="description">BTS en FCGE</p>
+                    <span class="date">Groupe 2IAE-2IFE · 2014 | 2015</span>
+                </li>
+                <li class="reveal">
+                    <span class="point"></span>
+                    <p class="description">Formation pro. Référent Digital</p>
+                    <span class="date">Simplon CI &amp; MTN ACADEMY · 2020</span>
+                </li>
+                <li class="reveal">
+                    <span class="point point-next"></span>
+                    <p class="description">Formation Dev. Data IA <em>(bientôt)</em></p>
+                    <span class="date">Simplon CI &amp; GIZ &amp; IFJ &amp; KFW · 2026</span>
+                </li>
+            </ol>
+        </div>
+    </section>
 
-		<div class="container">
-			<ol class="timeline">
-				<li>
-					<p class="line">Parcours scolaire / Diplômes & Certificats</p>
-					<span class="point"></span>
-					<p class="description">
-					Baccalauréat A1
-					</p>
-					<span class="date">ST-CYRILLE Bingerville - 2012 | 2013</span>
-				</li>
-
-				<li>
-					<span class="point"></span>
-					<p class="description">
-					BTS en FCGE
-					</p>
-					<span class="date">Groupe 2IAE-2IFE - 2014 | 2015</span>
-				</li>
-
-				<li>
-					<span class="point"></span>
-					<p class="description">
-					Formation pro. Référent Digital
-					</p>
-					<span class="date">Simplon CI & MTN ACADEMY | 2020</span>
-				</li>
-
-						<li>
-					<span class="point"></span>
-					<p class="description">
-					Formation Dev. Data IA (bientôt)
-					</p>
-					<span class="date">Simplon CI & GIZ & IFJ & KFW | 2026</span>
-				</li>
-			</ol>
-		</div>
-
-	</section>
-
-<!-- A propos de moi -->
-
-	 <section class="passion" id="passion">
-		
-		<div class="row">
-            <div class="col50">
-
+    <!-- ================= MA PASSION =================
+         ⚠️ Avant, la liste <ul> était DANS un <p> : c'est interdit en HTML
+         (le navigateur ferme le <p> tout seul → mise en page imprévisible).
+         J'ai donc découpé le texte en plusieurs <p> + une <ul> à part. -->
+    <section class="passion section" id="passion">
+        <div class="container grid-2">
+            <div class="reveal" data-reveal="left">
                 <h2 class="titre-apropos"><span>M</span>a passion</h2>
 
-                <p class="span">
-					Ma passion, c’est de <span>concevoir des solutions technologiques intelligentes</span>, en combinant le numérique et l’intelligence artificielle, pour améliorer concrètement les services publics en Côte d’Ivoire. <br>
-
-					L’objectif est simple :
-					utiliser la tech pour créer plus d’impact, plus d’efficacité et plus d’opportunités, surtout dans les secteurs clés du développement rural, comme : 
-					
-					<ul class="list-passion">
-						<br>
-						<li>
-							le tourisme,
-						</li>
-						<li>
-							la finance,
-						</li>
-						<li>
-							l’éducation,
-						</li>
-						<li>
-							et le commerce électronique.
-						</li>
-					</ul>
-					
-					<br>
-					En gros, transformer des problèmes du quotidien en solutions digitales utiles, accessibles et durables.
-					La tech, oui… mais la tech qui sert vraiment. <strong>Voilà.</strong>
-					
+                <p class="texte">
+                    Ma passion, c'est de <strong>concevoir des solutions technologiques intelligentes</strong>, en combinant le numérique
+                    et l'intelligence artificielle, pour améliorer concrètement les services publics en Côte d'Ivoire.
+                </p>
+                <p class="texte">
+                    L'objectif est simple : utiliser la tech pour créer plus d'impact, plus d'efficacité et plus d'opportunités,
+                    surtout dans les secteurs clés du développement rural, comme :
+                </p>
+                <ul class="list-passion stagger">
+                    <li class="reveal">le tourisme</li>
+                    <li class="reveal">la finance</li>
+                    <li class="reveal">l'éducation</li>
+                    <li class="reveal">le commerce électronique</li>
+                </ul>
+                <p class="texte">
+                    En gros, transformer des problèmes du quotidien en solutions digitales utiles, accessibles et durables.
+                    La tech, oui… mais la tech qui sert vraiment. <strong>Voilà.</strong>
                 </p>
             </div>
-            <div class="col50">
+            <div class="reveal centre-flex" data-reveal="right">
                 <div class="img-arm">
-                    <img src="./images/armoirie.png" alt="armoirie côte d'ivoire">
+                    <img src="./images/armoirie.png" alt="Armoiries de la Côte d'Ivoire" loading="lazy">
                 </div>
             </div>
         </div>
-	 </section>
+    </section>
 
-<!-- Mes references -->
+    <!-- ================= RÉFÉRENCES =================
+         <article> = un bloc autonome (une carte de référence).
+         La grille passe de 1 → 2 → 4 colonnes selon la largeur d'écran.
+         Les emails sont des liens "mailto:" cliquables. -->
+    <section class="references section" id="references">
+        <div class="container">
+            <div class="titre-ref reveal">
+                <h2 class="titre-apropos"><span>M</span>es références</h2>
+                <p>Ces personnes peuvent témoigner de mon abnégation au travail et de mes compétences.</p>
+            </div>
 
-	<section class="references" id="references">
+            <div class="contenu-ref stagger">
+                <article class="box reveal">
+                    <div class="imbox"><img src="./images/HC.png" alt="Hélène Cuny" loading="lazy"></div>
+                    <div class="text-box">
+                        <h3>Hélène Cuny</h3>
+                        <p>DG Agence CORDIA</p>
+                        <a href="mailto:helene@agencecordia.com">helene@agencecordia.com</a>
+                    </div>
+                </article>
+                <article class="box reveal">
+                    <div class="imbox"><img src="./images/sylou.jpg" alt="Sylvestre Diby" loading="lazy"></div>
+                    <div class="text-box">
+                        <h3>Sylvestre Diby</h3>
+                        <p>Fondateur WLM</p>
+                        <a href="mailto:di.sylvio@gmail.com">di.sylvio@gmail.com</a>
+                    </div>
+                </article>
+                <article class="box reveal">
+                    <div class="imbox"><img src="./images/banhoro.jpg" alt="Raïssa Banhoro" loading="lazy"></div>
+                    <div class="text-box">
+                        <h3>Raïssa Banhoro</h3>
+                        <p>DG Simplon CI</p>
+                        <a href="mailto:rbanhoro.ext@simplon.co">rbanhoro.ext@simplon.co</a>
+                    </div>
+                </article>
+                <article class="box reveal">
+                    <div class="imbox"><img src="./images/eulalie.jpg" alt="Eulalie Kouassi" loading="lazy"></div>
+                    <div class="text-box">
+                        <h3>Eulalie Kouassi</h3>
+                        <p>Point focal YHENIN CI</p>
+                        <a href="mailto:eulaliekouassi@gmail.com">eulaliekouassi@gmail.com</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
-		<div class="titre-ref">
-			<h2 class="titre-apropos"><span>M</span>es references</h2>
-			<p class="span">			
-				Ces personnes peuvent temoigner de mon abnegation au travail et de mes compétences.
-			</p>
-		</div>
+    <!-- ================= CONTACT =================
+         Un vrai <form> (avant c'était de simples <div>, le bouton ne faisait rien).
+         • novalidate → on désactive les bulles d'erreur du navigateur pour
+           afficher nos propres messages (gérés dans script.js)
+         • placeholder=" " (un espace) → astuce pour les labels flottants en CSS
+         • chaque <label for="x"> est relié à l'<input id="x"> : cliquer sur le
+           label met le curseur dans le champ -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="titre-ref reveal">
+                <h2 class="titre-apropos"><span>C</span>ontact</h2>
+                <p>Vous voulez échanger avec moi sur un projet qui vous tient à cœur ? Laissez-moi un message, je vous répondrai ;)</p>
+            </div>
 
-		<div class="contenu-ref">
-			<div class="box">
-				<div class="imbox">
-					<img src="./images/HC.png" alt="">
-				</div>
-				<div class="text-box">
-					<h3>Helene Cuny, <br> DG Agence CORDIA : helene@agencecordia.com</h3>
-				</div>
-			</div>
-			<!-- BOX ref 1 -->
-			<div class="box">
-				<div class="imbox">
-					<img src="./images/sylou.jpg" alt="">
-				</div>
-				<div class="text-box">
-					<h3>Sylvestre Diby, <br>Fondateur WLM : di.sylvio@gmail.com</h3>
-				</div>
-			</div>
-			<!-- BOX ref 2 -->
-			 <div class="box">
-				<div class="imbox">
-					<img src="./images/banhoro.jpg" alt="">
-				</div>
-				<div class="text-box">
-					<h3>Raissa Banhoro, <br>DG Simplon CI : rbanhoro.ext@simplon.co</h3>
-				</div>
-			</div>
-			<!-- BOX ref 3 -->
-			 <div class="box">
-				<div class="imbox">
-					<img src="./images/eulalie.jpg" alt="">
-				</div>
-				<div class="text-box">
-					<h3>Eulalie Kouassi, <br>Point focal YHENIN CI : eulaliekouassi@gmail.com</h3>
-				</div>
-			</div>
-			<!-- BOX ref 4 -->
-		</div>
-	</section>
+            <form class="contactform reveal" data-reveal="zoom" id="contactform" novalidate>
+                <h3>Envoyez-moi un message</h3>
 
-<!-- Contact -->
+                <div class="inputboite">
+                    <input type="text" id="nom" name="nom" placeholder=" " required>
+                    <label for="nom">Nom</label>
+                </div>
+                <div class="inputboite">
+                    <input type="email" id="email" name="email" placeholder=" " required>
+                    <label for="email">Email</label>
+                </div>
+                <div class="inputboite">
+                    <textarea id="message" name="message" placeholder=" " rows="5" required></textarea>
+                    <label for="message">Message</label>
+                </div>
+                <p class="form-msg" id="form-msg" role="status"></p>
+                <button type="submit" class="btn btn-orange btn-full">Envoyer</button>
+            </form>
+        </div>
+    </section>
 
-	<section class="contact" id="contact">
+    <footer class="copyright">
+        <p>© <span id="annee">2026</span> <a href="#banniere">Développé par Yvon Martho</a>. Tous droits réservés.</p>
+    </footer>
 
-		<div class="titre-ref">
-			<h2 class="titre-apropos"><span>C</span>ontact</h2>
-			<p>Vous voulez echanger avec moi sur un projet qui vous tient à coeur ?! Laissez moi un email je vous repondrai ;) </p>
-		</div>
+    <!-- Bouton retour en haut (apparaît après 600px de scroll, géré en JS) -->
+    <a href="#banniere" class="to-top" id="to-top" aria-label="Revenir en haut">↑</a>
 
-		<div class="contactform">
-			<h3>Envoyez-moi un message</h3>
-			<div class="inputboite">
-				<input type="text" placeholder="Nom">
-			</div>
-			<div class="inputboite">
-				<input type="text" placeholder="Email">
-			</div>
-			<div class="inputboite">
-				<textarea placeholder="Message"></textarea>
-			</div>
-			<div class="inputboite">
-				<input type="submit" value="Envoyer">
-			</div>
-		</div>
-
-	</section>
-	<div class="copyright">
-		<p>copyright 2026 <a href="#">Développé par Yvon Martho</a>. Tous droits réservés</p>
-	</div>
-
-<!-- TOUS MES SCRIPTS ICI -->
-
-	<script>
-		// Fonction pour télécharger le CV
-		function telechargerCV() {
-		  if (confirm("Voulez-vous télécharger mon CV ?")) {
-		    const lien = document.createElement('a');
-		    lien.href = './images/CV-YvonMartho-2026.pdf';
-		    lien.download = 'CV-YvonMartho-2026.pdf';
-		    lien.click();
-		  }
-		}
-		
-		// Fonction pour télécharger le PRESSBOOK
-		function telechargerPressBook() {
-		  if (confirm("Voulez-vous télécharger mon PRESSBOOK ?")) {
-		    const lien = document.createElement('a');
-		    lien.href = './images/PRESSBOOK-YvonMartho-2026.pdf';
-		    lien.download = 'PRESSBOOK-YvonMartho-2026.pdf';
-		    lien.click();
-		  }
-		}
-		
-		window.addEventListener("scroll", function(){
-			const header =document.querySelector('header');
-			header.classList.toggle("sticky", window.scrollY > 0);
-		});
-	</script>
-
+    <!-- Le script est chargé EN BAS de la page : quand il s'exécute,
+         tous les éléments HTML existent déjà, il peut donc les trouver. -->
+    <script src="script.js"></script>
 </body>
 </html>

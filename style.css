@@ -1,613 +1,1240 @@
-*{
-    margin: 0px;
-    padding: 0px;
+/* =====================================================================
+   CV YVON MARTHO — FEUILLE DE STYLE
+   ---------------------------------------------------------------------
+   📚 COMMENT CE FICHIER EST ORGANISÉ
+   1.  Variables (couleurs, ombres…)       → on change une couleur à 1 seul endroit
+   2.  Reset                                → on efface les styles par défaut du navigateur
+   3.  Utilitaires                          → petites classes réutilisables (.container…)
+   4.  Écran de chargement
+   5.  En-tête + menu burger
+   6.  Boutons
+   7.  Bannière (hero)
+   8.  Titres
+   9.  À propos
+   10. Expérience & savoir-être
+   11. Super pouvoirs (cartes + compteurs)
+   12. Parcours (timeline)
+   13. Ma passion
+   14. Références
+   15. Contact (formulaire)
+   16. Pied de page + bouton "haut"
+   17. Animations au scroll (.reveal)
+   18. RESPONSIVE (les @media)
+   19. Accessibilité (réduction des animations)
+
+   📱 PRINCIPE "MOBILE FIRST"
+   On écrit d'abord le style pour un TÉLÉPHONE (petit écran), sans @media.
+   Ensuite, des @media (min-width: …) AJOUTENT des règles quand l'écran
+   devient plus large (tablette, ordinateur). C'est plus simple que l'inverse :
+   le mobile est la base, le desktop est un "bonus".
+
+   ❌ CE QUI CASSAIT L'ANCIENNE VERSION
+   Des valeurs fixes comme "margin-left: 43em", "margin-top: 800px",
+   "padding: 100px", "margin-left: 33%". Sur un écran de 375px de large,
+   43em ≈ 688px… l'élément sortait de l'écran et se superposait aux autres.
+   👉 Règle d'or : pour placer des blocs, utilise Flexbox ou Grid,
+      pas des grandes marges fixes.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABLES CSS (aussi appelées "custom properties")
+   ---------------------------------------------------------------------
+   On les déclare dans :root (= la balise <html>) pour qu'elles soient
+   disponibles partout. On les utilise avec var(--nom).
+   ===================================================================== */
+:root {
+    --orange: #fb911f;          /* couleur principale de ta charte */
+    --orange-fonce: #d87710;    /* pour les survols (hover) */
+    --bleu-nuit: #2a4963;
+    --bleu: #4A90E2;
+    --bleu-gris: #5B6A9A;
+    --fond-clair: #EEF0F7;
+    --texte: #1a1a1a;
+    --blanc: #fff;
+
+    --ombre: 0 10px 40px -12px rgba(42, 73, 99, 0.25);
+    --rayon: 14px;              /* arrondi des coins */
+    --header-h: 64px;           /* hauteur de l'en-tête (réutilisée plus bas) */
+
+    /* Une "courbe d'accélération" : démarre vite, freine en douceur.
+       Elle donne un mouvement plus naturel que "linear". */
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --transition: 0.35s var(--ease);
+}
+
+
+/* =====================================================================
+   2. RESET
+   ===================================================================== */
+
+/* box-sizing: border-box → la largeur d'un élément INCLUT son padding
+   et sa bordure. Sans ça, width:100% + padding:20px = débordement ! */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
-    font-family: 'poppins', sans-serif;
-    scroll-behavior: smooth;
 }
 
-p{
-    font-weight: 300;
-    color: #111;
+html {
+    /* "clip" coupe tout ce qui dépasse à droite → plus de scroll horizontal
+       sur mobile (problème n°1 des sites "pas responsive"). */
+    overflow-x: clip;
+    scroll-behavior: smooth;                 /* défilement doux vers les ancres #… */
+    scroll-padding-top: var(--header-h);     /* le header fixe ne cache plus les titres */
 }
 
-header{
-    position: fixed;
-    top: 0%;
-    padding: 20px 10px;
-    width: 100%;
-    z-index: 1;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    transition: 0.5s;
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--texte);
+    background: var(--blanc);
+    line-height: 1.6;
 }
 
-.logo{
-    color: #fff;
-    font-weight: bold;
-    font-size: 2em;
-    text-decoration: none;
-    margin-top: -10px;
-}
+/* Quand le menu mobile est ouvert, on bloque le défilement de la page derrière */
+body.menu-ouvert { overflow: hidden; }
 
-.logo span{
-    color: #fb911f;
-}
+/* Une image ne dépasse JAMAIS la largeur de son parent → indispensable en responsive */
+img { max-width: 100%; height: auto; display: block; }
 
-.navbar{
-    display: flex;
-    position: relative;
-}
+a { color: inherit; }
+ul, ol { list-style: none; }
 
-.navbar li{
-    list-style: none;
-}
 
-.navbar a{
-    color: #fff;
-    text-decoration: none;
-    margin-left: 30px;
-    font-weight: 700;
-}
+/* =====================================================================
+   3. UTILITAIRES
+   ===================================================================== */
 
-.btn-consult{
-    padding: 10px 20px;
-    background: #fb911f;
-    margin-top: -10px;
-    text-transform: uppercase;
-}
-
-.btn-consult:hover{
-    background: #d87710;
-    transition: ease-out;
-}
-
-header .navbar li a:hover{
-    color: #fb911f;
-    border-bottom: 2px solid #fb911f;
-}
-
-.banniere{
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-image: url(./images/banniere-yvonmartho-bleu.jpg);
-    background-size: cover;
-    background-position: center;
-}
-
-.banniere .contenu{
-    max-width: 70%;
-    text-align: center;
-    margin-top: 50px;
-}
-
-.banniere .contenu h2{
-    color: #fff;
-    font-size: 3em;
-    text-transform: uppercase;
-}
-
-.contenu p:nth-child(2){
-    color: #fff;
-    font-size: 1.2em;
-}
-
-.contenu p:nth-child(2) span{
-    color: #fb911f;
-    font-weight: bold;
-    font-size: 1em;
-}
-
-.btn1{
-    font-size: 1em;
-    color: #fff;
-    background: #fb911f;
-    padding: 10px 20px;
-    display: inline-block;
-    text-decoration: none;
-    margin-top: 300px;
-    text-transform: uppercase;
-    /*font-weight: bold;*/
-    letter-spacing: 2px;
-    transition: 0.5s;
-    margin-left: -60px;
-}
-
-.btn2{
-    font-size: 1em;
-    color: #fff;
-    background: #2a4963;
-    padding: 10px 20px;
-    display: inline-block; 
-    text-decoration: none;
-    margin-top: 300px;
-    text-transform: uppercase;
-    /*font-weight: bold;*/
-    letter-spacing: 2px;
-    transition: 0.5s;
-    margin-left: 5px;
-}
-
-.btn1:hover{
-    letter-spacing: 4px;
-}
-
-.btn2:hover{
-    letter-spacing: 4px;
-}
-   
-/*section à propos*/
-
-.row{
-    position: relative;
-    width: 100%;
-    display: flex;
-    justify-content: space-evenly;
-    padding: 100px;
-}
-
-.row .col50{
-    position: relative;
-    width: 48%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    /*background-color: #4A90E2;*/     /*xo*/
-}
-
-.row .col50:nth-child(2){
-    justify-content: flex-end;
-    align-items: flex-end;
-}
-
-.row .col50 h2{
-    margin-bottom: 20px;
-}
-
-.titre-apropos{
-    color: #000;
-    font-size: 2em;
-    font-weight: 300px;
-    text-transform: uppercase;
-}
-
-.img img{
-    max-width: 500px;
-    height: auto; 
-}
-
-.titre-apropos span{
-    color: #fb911f;
-    font-size: 1.5em;
-    font-weight: 700px;
-}
-
-.row .col50 .span span{
-    color: #000;
-    font-weight: bold;
-}
-
-.row .col50 .span{
-    font-weight: 400;
-}
-/*FIN section à propos*/
-
-/*competence et attitude*/
-
-.skill .sections {
-	vertical-align: top;
-	display: inline-block;
-	width: 49.7%;
-    height: 50px;
-}
-
-.skill .sections:nth-child(2) {
-	margin-left: 43em;
-    margin-top: -50px;
-}
-
-.titre-sections{
-	font-size: 20px;
-	font-weight: 600;
-	margin-bottom: 30px;
-    text-transform: uppercase;
-}
-
-.skill .titre-sections .list-card {
-	margin: 30px 0;
-}
-
-.sections .list-card .exp , .list-card div{
-	display: inline-block;
-	vertical-align: top;
-}
-
-.sections .list-card .exp{
-    margin-bottom: 20px;
-}
-
-.sections .list-card .exp {
-	margin-right: 15px;
-	color: #4A90E2;
-	font-weight: 600;
-	width: 100px;
-}
-
-.sections .list-card{
-    margin-bottom: 20px;
-}
-
-.sections .list-card div {
-	width: 70%;
-}
-
-.sections .list-card h3 {
-	font-size: 20px;
-	font-weight: 600;
-	color: #5B6A9A;
-	line-height: 26px;
-	margin-bottom: 8px;
-}
-
-.sections .list-card div span {
-	font-size: 16px;
-	color: #000C;
-	line-height: 22px;
-}
-
+/* .container centre le contenu et limite sa largeur sur grand écran.
+   Le padding latéral évite que le texte colle aux bords sur mobile. */
 .container {
-	max-width: 1200px;
-	margin: 0 10% 0 ;
-
-	width: 100%;
-	padding: 0;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;          /* "auto" à gauche et à droite = centré */
+    padding: 0 20px;
 }
 
-/* FIN competence et attitude*/
-
-/*section competence et attitude : partie 2 - domaine de compentence*/
-
-.cards{
-    position: relative;
-	max-width: 1120px;
-	display: block;
-	margin-top: 800px;
-    justify-content: space-evenly;
-    margin-bottom: 10px;
-    
+.section {
+    padding: 64px 0;
+    overflow-x: clip;   /* double sécurité : rien ne dépasse d'une section sur les côtés */
 }
 
-.card{
-	width: 47.9%;
-	height: 200px;
-	background-color: #EEF0F7;
-	display: inline-block;
-	margin: 7px 5px;
-	vertical-align: top;
-	border-radius: 10px;
-	text-align: center;
-	padding-top: 50px
-}
-
-.card-active , .card:hover{
-	transform: scale(1.02);
-	transition: 0.5s;
-	background-color: #fff;
-	box-shadow: 0px 5px 50px -8px #ddd;
-	cursor: pointer;
-}
-
-
-.skill-level {
-	display: inline-block;
-	max-width: 160px;
-}
-
-.skill-level span {
-	font-size: 35px;
-	font-weight: 300;
-	color: #5B6A9A;
-	vertical-align: top;
-}
-
-.skill-level h2 {
-	font-size: 95px;
-	font-weight: 300;
-	display: inline-block;
-	vertical-align: top;
-	color: #5B6A9A;
-	letter-spacing: -5px;
-}
-
-.skill-meta {
-	vertical-align: top;
-	display: inline-block;
-	max-width: 300px;
-	text-align: left;
-	margin-top: 15px;
-	margin-left: 15px;
-}
-
-.skill-meta h3 {
-	font-size: 20px;
-	font-weight: 800;
-	color: #5B6A9A;
-	margin-bottom: 5px;
-}
-
-.skill-meta span{
-	color: #000;
-	line-height: 20px;
-	font-size: 16px;
-}
-
-.cards .titre-sections:nth-child(1){
-    margin-top: 0;
-    margin-bottom: 20px;
-    text-align: center;
-}
-/* FIN section competence et attitude : partie 2 - domaine de compentence*/
-
-/* ---- Timeline elements ---- */
-.timeline{
-	list-style: none;
-	position: relative;
-	padding: 10px 0;
-	margin: 50px 0;
-}
-
-.timeline:before{
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	height: 1px;
-	background: #2a4963;
-	top: 46%;
-}
-
-.timeline li {
-	position: relative;
-	margin: 50px 0;
-	display: inline-block;
-	width: 22%;
-	vertical-align: top;
-	margin-right: 2%;
-}
-
-.timeline li:nth-child(1) {
-	margin-left: 0;
-}
-
-.timeline li:last-child {
-	margin-right: 0;
-}
-
-.timeline .point {
-	position: absolute;
-	width: 8px;
-	height: 8px;
-	background: #4A90E2;
-	border-radius: 80%;
-	left: 50%;
-	top: 43%;
-	transform: translate(-50%, -50%);
-	z-index: 2;
-}
-
-.timeline .line {
-	position: absolute;
-	margin-left: 0;
-	left: 92%;
-	transform: translateX(-50%);
-	font-weight: 600;
-	font-size: 20px;
-	color: #000;
-	white-space: nowrap;
-    text-transform: uppercase;
-}
-
-.timeline .description {
-	text-align: center;
-	margin-top: 100px;
-	font-weight: 600;
-	font-size: 16px;
-	color: #5B6A9A;
-}
-
-.timeline .date {
-	text-align: center;
-	display: block;
-	margin-top: 10px;
-	font-size: 14px;
-	color: #000;
-}
-
-/* ---- FIN Timeline elements ---- */
-
-/* ---- à propos de moi ---- */
-
-.img-arm img{
-    max-width: 500px;
-    height: auto; 
-}
-
-.list-passion{
-    /*background-color: #d87710;*/ 
-    margin-left: 3em;
-}
-
-.passion{
-    background-color: #EEF0F7;
-}
-/* ---- FIN à propos de moi ---- */
-
-/* ---- Mes references ---- */
-.titre-ref{
-    /*background-color: #d87710; /**/ 
-    display: flex;
-    width: 100%; 
-    justify-content: center;
+/* Grille 2 colonnes… qui commence en 1 SEULE colonne (mobile first).
+   Elle passera à 2 colonnes dans la @media (min-width: 900px). */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;   /* 1fr = "1 part de l'espace disponible" */
+    gap: 40px;                    /* espace entre les cases, sans marges bricolées */
     align-items: center;
-    flex-direction: column;
-    margin-top: 40px;
 }
+.grid-2.align-start { align-items: start; }
 
-.references .contenu-ref{
-    /*background-color: #9eb0ff; /**/
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    margin-bottom: 50px;
-    
-}
+.centre { text-align: center; }
+.centre-flex { display: flex; justify-content: center; }
 
-.references .contenu-ref .box{
-    width: 300px;
-    margin: 20px;
-    border: 20px solid #fff;
-    border-radius: 15px;
-	box-shadow: 0px 5px 50px -8px #ddd;
-}
-
-.references .contenu-ref .box .imbox{
-    position: relative;
-    width: 100%;
-    height: 250px;
-}
-
-.references .contenu-ref .box .imbox img{
-    position: relative;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-}
-
-.references .contenu-ref .box .text-box{
-    text-align: center;
-    font-weight: 300px;
-    color: #111;
-}
-
-.references .contenu-ref .box .text-box h3{
-    font-weight: 100px;
-    font-size: 1em;
-}
-
-/* ---- FIN Mes references ---- */
-
-/* ---- contact ---- */
-
-.contact{
-    background-image: url(./images/mail2.png);
-    background-size: cover;
-    width: 100%;
-    height: 800px;
-    justify-content: center;
-    align-items: center;
-    padding-top: 10px;
-}
-
-.contact .titre-ref{
-    
-}
-
-.contactform{
-    padding: 75px 50px;
-    /*background-color: #d87710; /**/ 
-    background: #fff;
-    box-shadow: 5px 15px 50px rgba(0,0,0, 0.8);
-    max-width: 500px;
-    margin-top: 50px;
-    justify-content: center;
-    align-items: center;
-    margin-left: 33%;
-
-}
-
-.contactform .inputboite{
-    position: relative;
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.contactform h3{
-    color: #111;
-    font-size: 1.2em;
-    margin-bottom: 20px;
-}
-
-.contactform .inputboite input,
-.contactform .inputboite textarea{
-    width: 100%;
-    border: 1px solid #555;
-    padding: 10px;
-    color: #111;
-    outline: none;
-    font-size: 16px;
-    font-weight: 300;
-    resize: none;
-}
-
-.contactform .inputboite input[type="submit"]{
-    font-size: 1em;
-    font-weight: 700;
-    color: #fff;
-    background: #fb911f;
-    display: inline-block;
-    cursor: pointer;
-    text-transform: uppercase;
-    text-decoration: none;
-    letter-spacing: 2px;
-    outline: none;
-    border: none;
-    transition: 0.5s;
-}
-
-/* ---- FIN contact ---- */
-
-.copyright{
-    padding: 20px 40px;
-    border-top: 2px solid rgba(0,0,0, 0.1);
-    background: rgba(228,222,222,);
-    text-align: center;
-}
-
-.copyright p:nth-child(1){
+.texte {
     color: #333;
+    margin-bottom: 16px;
+}
+.texte strong { color: #000; }
+
+/* Barre de progression de lecture (en haut de l'écran).
+   Sa largeur est toujours 100%, mais on la "rétrécit" avec scaleX(0 → 1)
+   depuis le JavaScript. Animer transform est plus fluide qu'animer width. */
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--bleu));
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 1001;
 }
 
-.copyright a{
-    color: #fb911f;
+
+/* =====================================================================
+   4. ÉCRAN DE CHARGEMENT (préloader)
+   ---------------------------------------------------------------------
+   Un écran bleu avec ton nom qui s'affiche ~1 seconde puis glisse vers
+   le haut. Le JS ajoute la classe .charge sur <body> quand la page est
+   prête, ce qui déclenche la sortie.
+   ===================================================================== */
+.loader {
+    position: fixed;
+    inset: 0;                      /* raccourci de top/right/bottom/left: 0 */
+    background: var(--bleu-nuit);
+    display: grid;
+    place-items: center;           /* centre horizontalement ET verticalement */
+    z-index: 2000;
+    transition: transform 0.8s cubic-bezier(.7, 0, .2, 1);
+}
+.loader-logo {
+    color: var(--blanc);
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    font-weight: 800;
+    /* On anime l'écartement des lettres + l'opacité */
+    animation: logo-in 0.9s var(--ease) both;
+}
+.loader-logo span { color: var(--orange); }
+
+@keyframes logo-in {
+    from { opacity: 0; letter-spacing: 12px; }
+    to   { opacity: 1; letter-spacing: 0; }
+}
+
+/* Sortie : le loader remonte hors de l'écran */
+body.charge .loader { transform: translateY(-100%); }
+
+/* Tant que la page n'est pas "chargée", on met en pause les animations
+   de la bannière pour qu'elles démarrent APRÈS le loader (sinon on ne
+   les verrait pas, elles se joueraient derrière l'écran bleu). */
+body:not(.charge) .banniere * { animation-play-state: paused !important; }
+
+
+/* =====================================================================
+   5. EN-TÊTE / NAVIGATION
+   ===================================================================== */
+header {
+    position: fixed;               /* reste collé en haut pendant le scroll */
+    top: 0; left: 0;
+    width: 100%;
+    height: var(--header-h);
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;   /* logo à gauche, menu à droite */
+    align-items: center;
+    z-index: 1000;                    /* au-dessus de tout le contenu */
+    transition: background var(--transition), box-shadow var(--transition);
+}
+
+/* Classe ajoutée par le JS dès qu'on a un peu défilé.
+   Fond BLANC OPAQUE pour que le texte qui passe dessous ne se voie pas
+   à travers (c'était un "chevauchement" visuel sur mobile). */
+header.sticky {
+    background: var(--blanc);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    color: var(--blanc);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-decoration: none;
+    position: relative;
+    z-index: 1002;                 /* reste visible au-dessus du menu mobile ouvert */
+    transition: color var(--transition);
+}
+.logo span { color: var(--orange); }
+header.sticky .logo,
+body.menu-ouvert .logo { color: #000; }
+
+/* --- Bouton burger : 3 barres faites avec 3 <span> --- */
+.burger {
+    width: 44px; height: 44px;     /* 44px = taille minimale conseillée pour un doigt */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1002;
+}
+.burger span {
+    width: 26px; height: 2px;
+    background: var(--blanc);
+    border-radius: 2px;
+    transition: transform var(--transition), opacity var(--transition), background var(--transition);
+}
+header.sticky .burger span { background: #000; }
+
+/* Transformation des 3 barres en croix (X) quand le menu est ouvert :
+   - barre 1 : descend de 8px et tourne de 45°
+   - barre 2 : disparaît
+   - barre 3 : monte de 8px et tourne de -45° */
+.burger.actif span { background: #000; }
+.burger.actif span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.actif span:nth-child(2) { opacity: 0; }
+.burger.actif span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* --- Menu mobile : un panneau plein écran caché à droite ---
+   translateX(100%) le pousse hors de l'écran. Quand on ajoute .ouvert,
+   il revient à translateX(0) avec une transition → effet de glissement. */
+.navbar {
+    position: fixed;
+    inset: 0;
+    background: var(--blanc);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transform: translateX(100%);
+    visibility: hidden;   /* caché aussi pour le clavier / lecteurs d'écran */
+    /* visibility attend 0.5s (la fin du glissement) avant de passer à hidden */
+    transition: transform 0.5s cubic-bezier(.7, 0, .2, 1), visibility 0s 0.5s;
+}
+.navbar.ouvert {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.5s cubic-bezier(.7, 0, .2, 1), visibility 0s;
+}
+
+.navbar ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.navbar .nav-link {
+    position: relative;
+    color: #000;
     text-decoration: none;
     font-weight: 600;
-    font-style: italic;
+    font-size: 1.3rem;
+    padding: 4px 0;
 }
 
-header.sticky{
-    background: #fff;
-    padding: 10px 10px;
-    box-shadow: 0px 5px 20px rgba(0,0,0, 0.05);
+/* Soulignement animé : un ::after de 2px de haut, écrasé (scaleX(0))
+   puis déplié (scaleX(1)) au survol ou quand le lien est "actif". */
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition);
+}
+.navbar .nav-link:hover::after,
+.navbar .nav-link.actif::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.actif { color: var(--orange); }
+
+/* Les liens apparaissent l'un après l'autre (effet "cascade") grâce à
+   transition-delay qui augmente pour chaque élément. */
+.navbar li, .navbar .btn-consult {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s, transform 0.4s;
+}
+.navbar.ouvert li, .navbar.ouvert .btn-consult { opacity: 1; transform: none; }
+.navbar.ouvert li:nth-child(1) { transition-delay: .15s; }
+.navbar.ouvert li:nth-child(2) { transition-delay: .2s; }
+.navbar.ouvert li:nth-child(3) { transition-delay: .25s; }
+.navbar.ouvert li:nth-child(4) { transition-delay: .3s; }
+.navbar.ouvert li:nth-child(5) { transition-delay: .35s; }
+.navbar.ouvert .btn-consult   { transition-delay: .4s; }
+
+.btn-consult {
+    display: inline-block;
+    padding: 12px 22px;
+    margin: 0 20px;
+    background: var(--orange);
+    color: var(--blanc);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-align: center;
+    border-radius: 6px;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-consult:hover {
+    background: var(--orange-fonce);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -6px rgba(251, 145, 31, .7);
 }
 
-header.sticky .logo{
+
+/* =====================================================================
+   6. BOUTONS
+   ===================================================================== */
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    color: var(--blanc);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-family: inherit;          /* les <button> n'héritent pas de la police par défaut */
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;              /* cache le reflet quand il est hors du bouton */
+    transition: letter-spacing var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn:hover {
+    letter-spacing: 3px;
+    transform: translateY(-3px);
+}
+
+/* Reflet lumineux : une bande blanche transparente, inclinée (skew),
+   placée à gauche hors du bouton, qui traverse le bouton au survol. */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -75%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
+    transform: skewX(-20deg);
+}
+.btn:hover::before { animation: reflet 0.8s; }
+@keyframes reflet { to { left: 130%; } }
+
+.btn-orange { background: var(--orange); box-shadow: 0 10px 25px -10px rgba(251,145,31,.9); }
+.btn-bleu   { background: var(--bleu-nuit); box-shadow: 0 10px 25px -10px rgba(0,0,0,.6); }
+.btn-full   { width: 100%; }
+
+
+/* =====================================================================
+   7. BANNIÈRE (HERO)
+   ---------------------------------------------------------------------
+   Mise en page en colonne avec "space-between" :
+     - le texte est collé EN HAUT (au-dessus de ta tête sur la photo)
+     - les boutons sont collés EN BAS (sur la veste, pas sur le visage)
+   Comme ça, rien ne se chevauche avec ton visage, quel que soit l'écran.
+   ===================================================================== */
+.banniere {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;   /* "svh" = hauteur réelle visible sur mobile (sans la barre d'adresse).
+                             La ligne au-dessus sert de secours pour les vieux navigateurs. */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(var(--header-h) + 24px) 20px 80px;
+    overflow: hidden;
+    isolation: isolate;   /* crée un "calque" : les z-index négatifs restent DANS la bannière */
+}
+
+/* L'image de fond est mise dans un pseudo-élément ::before (et pas
+   directement sur .banniere) pour pouvoir l'animer sans bouger le texte.
+   "center bottom" = on garde toujours le bas de l'image (toi) visible. */
+.banniere::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(./images/banniere-yvonmartho-bleu.jpg) center bottom / cover no-repeat;
+    z-index: -2;
+    /* Effet "Ken Burns" : zoom très lent, en aller-retour (alternate), à l'infini */
+    animation: kenburns 18s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+}
+@keyframes kenburns {
+    from { transform: scale(1); }
+    to   { transform: scale(1.1); }
+}
+
+/* Dégradé sombre en haut ET en bas pour que le texte blanc reste lisible
+   sur n'importe quelle partie de l'image. */
+.banniere::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(5,25,55,.75) 0%,
+        rgba(5,25,55,.15) 45%,
+        rgba(5,25,55,.10) 60%,
+        rgba(5,25,55,.85) 100%);
+    z-index: -1;
+}
+
+.banniere .contenu {
+    max-width: 850px;
+    text-align: center;
+}
+
+/* clamp(MIN, IDÉAL, MAX) : la taille suit la largeur d'écran (vw)
+   mais ne descend jamais sous MIN ni ne dépasse MAX. Parfait en responsive. */
+.hero-title {
+    color: var(--blanc);
+    font-size: clamp(1.5rem, 7vw, 3.2rem);
+    line-height: 1.15;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+/* Chaque ligne du titre est "masquée" puis monte en place.
+   overflow:hidden sur le parent + translateY(100%) sur l'enfant
+   = le texte semble sortir d'une fente. */
+.hero-line {
+    display: block;
+    overflow: hidden;
+}
+.hero-line > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: fente 1s var(--ease) forwards;
+}
+.hero-line:nth-child(2) > span { animation-delay: .25s; }   /* 2e ligne un peu après */
+@keyframes fente { to { transform: translateY(0); } }
+
+/* Ligne "machine à écrire" (le texte est écrit par script.js) */
+.hero-role {
+    margin: 12px 0 10px;
+    color: var(--orange);
+    font-weight: 700;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    min-height: 1.6em;    /* réserve la place → le texte en dessous ne "saute" pas */
+    opacity: 0;
+    animation: apparaitre 0.6s .7s forwards;
+}
+.cursor {
+    color: var(--blanc);
+    font-weight: 300;
+    animation: clignote 0.9s steps(1) infinite;   /* steps(1) = clignotement net */
+}
+@keyframes clignote { 50% { opacity: 0; } }
+
+.hero-text {
+    color: #e9f1fb;
+    font-size: clamp(0.92rem, 3.6vw, 1.15rem);
+    font-weight: 300;
+    max-width: 680px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: monter 0.9s .9s forwards;
+}
+.hero-text span { color: var(--orange); font-weight: 700; }
+
+/* Les 2 boutons : côte à côte, même sur mobile (ils prennent moins de
+   place sur la photo que s'ils étaient empilés). */
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: monter 0.9s 1.2s forwards;
+}
+.hero-actions .btn {
+    flex: 1;                /* les 2 boutons se partagent la largeur à parts égales */
+    white-space: nowrap;    /* le texte reste sur UNE ligne */
+    padding: 13px 10px;
+    letter-spacing: 1px;
+}
+.hero-actions .btn:hover { letter-spacing: 1.5px; }
+
+/* "forwards" = l'élément GARDE l'état final de l'animation */
+@keyframes monter     { to { opacity: 1; transform: none; } }
+@keyframes apparaitre { to { opacity: 1; } }
+
+/* Indicateur "scroll" : une souris dont la molette descend en boucle */
+.scroll-down {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px; height: 38px;
+    border: 2px solid rgba(255,255,255,.8);
+    border-radius: 20px;
+}
+.scroll-down span {
+    position: absolute;
+    top: 6px; left: 50%;
+    width: 4px; height: 8px;
+    margin-left: -2px;
+    background: var(--blanc);
+    border-radius: 2px;
+    animation: molette 1.6s infinite;
+}
+@keyframes molette {
+    0%   { opacity: 0; transform: translateY(0); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(12px); }
+}
+
+
+/* =====================================================================
+   8. TITRES
+   ===================================================================== */
+.titre-apropos {
     color: #000;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+/* La première lettre en grand et en orange */
+.titre-apropos span {
+    color: var(--orange);
+    font-size: 1.5em;     /* "em" = relatif à la taille du parent → 1,5 fois plus grand */
+    font-weight: 800;
 }
 
-header.sticky .navbar li a{
-    color: #000;
+.titre-sections {
+    font-size: clamp(1rem, 4.2vw, 1.3rem);
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 12px;
+    line-height: 1.3;
+}
+/* Petit trait orange sous le titre, qui se "dessine" quand le titre
+   apparaît (voir la section 17 : .visible) */
+.titre-sections::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 50px; height: 3px;
+    background: var(--orange);
+    border-radius: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .8s .3s var(--ease);
+}
+.titre-sections.visible::after,
+html:not(.js) .titre-sections::after { transform: scaleX(1); }
+.titre-sections.centre::after { left: calc(50% - 25px); transform-origin: center; }
+
+
+/* =====================================================================
+   9. À PROPOS
+   ===================================================================== */
+.photo-cadre {
+    position: relative;
+    width: calc(100% - 16px);   /* on laisse 16px pour le cadre décalé (sinon il déborde) */
+    max-width: 520px;
+    margin: 0 auto 16px;
+}
+/* Cadre orange décalé derrière la photo (z-index:-1 = derrière) */
+.photo-cadre::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--orange);
+    border-radius: var(--rayon);
+    transform: translate(14px, 14px);
+    z-index: -1;
+    transition: transform var(--transition);
+}
+.photo-cadre img {
+    width: 100%;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    transition: transform var(--transition);
+}
+/* Au survol : la photo monte, le cadre descend → effet de profondeur */
+.photo-cadre:hover img { transform: translate(-6px, -6px); }
+.photo-cadre:hover::before { transform: translate(20px, 20px); }
+
+
+/* =====================================================================
+   10. EXPÉRIENCE & SAVOIR-ÊTRE
+   ===================================================================== */
+.skill { background: #fafbfe; }
+
+/* Liste d'expériences présentée comme une petite frise verticale */
+.exp-list { position: relative; padding-left: 22px; }
+.exp-list::before {               /* la ligne verticale */
+    content: '';
+    position: absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--bleu), var(--orange));
+    border-radius: 2px;
 }
 
-header.sticky li a:hover{
-    color: #fb911f;
-    border-bottom: 2px solid #fb911f;
+/* Chaque expérience : sur mobile la durée est AU-DESSUS du titre
+   (flex-direction: column), sur écran plus large elle passe à gauche. */
+.list-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.list-card::before {              /* le rond sur la ligne */
+    content: '';
+    position: absolute;
+    left: -22px; top: 16px;
+    width: 12px; height: 12px;
+    background: var(--blanc);
+    border: 2px solid var(--bleu);
+    border-radius: 50%;
+    transition: background var(--transition), transform var(--transition);
+}
+.list-card:hover {
+    background: var(--blanc);
+    transform: translateX(6px);
+    box-shadow: var(--ombre);
+}
+.list-card:hover::before { background: var(--orange); border-color: var(--orange); transform: scale(1.3); }
+
+.list-card .exp {
+    color: var(--bleu);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.list-card h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--bleu-gris);
+    line-height: 1.3;
+}
+.list-card div span { font-size: 0.9rem; color: #444; }
+
+/* Qualités en "pilules" qui passent à la ligne automatiquement (flex-wrap) */
+.qualites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.qualite {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--blanc);
+    border: 1px solid #e3e7f2;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--bleu-gris);
+    cursor: default;
+    transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.qualite .ico { color: var(--orange); transition: transform .6s; }
+.qualite:hover {
+    background: var(--bleu-nuit);
+    color: var(--blanc);
+    transform: translateY(-4px);
+    box-shadow: var(--ombre);
+}
+.qualite:hover .ico { transform: rotate(180deg); }
+
+
+/* =====================================================================
+   11. SUPER POUVOIRS (cartes)
+   ===================================================================== */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;   /* 1 carte par ligne sur mobile, 2 sur tablette+ */
+    gap: 18px;
+}
+
+/* Sur mobile : chiffre au-dessus, texte en dessous, tout centré */
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 28px 22px;
+    background: var(--fond-clair);
+    border-radius: var(--rayon);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+/* Barre dégradée en bas qui se déplie au survol */
+.card::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--bleu));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s;
+}
+.card:hover {
+    transform: translateY(-6px);
+    background: var(--blanc);
+    box-shadow: 0 20px 50px -15px rgba(42, 73, 99, .35);
+}
+.card:hover::after { transform: scaleX(1); }
+
+.skill-level {
+    display: flex;
+    align-items: flex-start;
+    color: var(--bleu-gris);
+}
+.skill-level span { font-size: 1.8rem; font-weight: 300; line-height: 1; }
+.skill-level strong {
+    font-size: clamp(3.5rem, 16vw, 5.5rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -3px;
+    /* chiffres à largeur fixe → le compteur ne "tremble" pas pendant qu'il défile */
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-meta { max-width: 300px; }
+.skill-meta h3 { font-size: 1.1rem; font-weight: 800; color: var(--bleu-gris); margin-bottom: 4px; }
+.skill-meta span { color: #222; font-size: 0.92rem; line-height: 1.45; }
+
+
+/* =====================================================================
+   12. PARCOURS (timeline)
+   ---------------------------------------------------------------------
+   Mobile : frise VERTICALE (ligne à gauche, étapes empilées).
+   Desktop (≥ 900px, section 18) : frise HORIZONTALE sur 4 colonnes.
+   ===================================================================== */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 20px;
+}
+/* Ligne grise de fond */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px; top: 0; bottom: 0;
+    width: 2px;
+    background: #dde3ef;
+}
+/* Ligne colorée par-dessus, écrasée (scaleY(0)) au départ.
+   Le JS ajoute .dessinee quand la frise est visible → elle se déplie. */
+.timeline::after {
+    content: '';
+    position: absolute;
+    left: 9px; top: 0;
+    width: 2px; height: 100%;
+    background: linear-gradient(var(--bleu), var(--orange));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.8s ease;
+}
+.timeline.dessinee::after { transform: scaleY(1); }
+
+.timeline li {
+    position: relative;
+    padding: 0 0 30px 10px;
+}
+.timeline .point {
+    position: absolute;
+    left: -27px; top: 4px;
+    width: 14px; height: 14px;
+    background: var(--bleu);
+    border: 3px solid var(--blanc);
+    box-shadow: 0 0 0 2px var(--bleu);
+    border-radius: 50%;
+    z-index: 2;
+}
+/* Le dernier point ("bientôt") pulse comme un radar */
+.timeline .point-next {
+    background: var(--orange);
+    box-shadow: 0 0 0 2px var(--orange);
+    animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 2px var(--orange), 0 0 0 0 rgba(251,145,31,.6); }
+    100% { box-shadow: 0 0 0 2px var(--orange), 0 0 0 14px rgba(251,145,31,0); }
+}
+.timeline .description { font-weight: 600; font-size: 1rem; color: var(--bleu-gris); line-height: 1.35; }
+.timeline .date { display: block; margin-top: 4px; font-size: 0.86rem; color: #333; }
+
+
+/* =====================================================================
+   13. MA PASSION
+   ===================================================================== */
+.passion { background: var(--fond-clair); }
+
+.list-passion { margin: 0 0 18px 4px; }
+.list-passion li {
+    position: relative;
+    padding: 5px 0 5px 28px;
+    font-weight: 500;
+}
+.list-passion li::before {      /* flèche orange devant chaque élément */
+    content: '➜';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+}
+
+.img-arm { max-width: 260px; margin: 0 auto; }
+.img-arm img {
+    width: 100%;
+    animation: flotter 5s ease-in-out infinite;   /* l'armoirie "flotte" doucement */
+    filter: drop-shadow(0 20px 25px rgba(42, 73, 99, .25));
+}
+@keyframes flotter {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50%      { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+
+/* =====================================================================
+   14. RÉFÉRENCES
+   ===================================================================== */
+.titre-ref {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 36px;
+}
+.titre-ref p { color: #333; }
+
+/* 1 colonne sur mobile → 2 sur tablette → 4 sur desktop (voir section 18) */
+.contenu-ref {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.box {
+    background: var(--blanc);
+    border-radius: var(--rayon);
+    overflow: hidden;           /* l'image zoomée ne dépasse pas des coins arrondis */
+    box-shadow: var(--ombre);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -15px rgba(42, 73, 99, .4);
+}
+.box .imbox { aspect-ratio: 1 / 1; overflow: hidden; }   /* image carrée */
+.box .imbox img {
+    width: 100%; height: 100%;
+    object-fit: cover;          /* remplit le carré sans déformer (recadre) */
+    object-position: top;       /* garde le haut de la photo (les visages) */
+    transition: transform .8s;
+}
+.box:hover .imbox img { transform: scale(1.08); }
+
+.box .text-box { padding: 16px 14px 20px; text-align: center; }
+.box .text-box h3 { font-size: 1.05rem; font-weight: 700; }
+.box .text-box p { color: var(--bleu-gris); font-size: 0.9rem; margin-bottom: 6px; }
+.box .text-box a {
+    font-size: 0.82rem;
+    color: var(--orange-fonce);
+    text-decoration: none;
+    overflow-wrap: anywhere;    /* une longue adresse email peut passer à la ligne */
+}
+.box .text-box a:hover { text-decoration: underline; }
+
+
+/* =====================================================================
+   15. CONTACT
+   ---------------------------------------------------------------------
+   Sur mobile, l'image d'enveloppes recadrée sur un écran haut et étroit
+   donnait un rendu brouillon → on utilise un dégradé à la place.
+   L'image revient sur grand écran (section 18).
+   ===================================================================== */
+.contact {
+    position: relative;
+    background: linear-gradient(160deg, #fde7cf 0%, #dfe9f7 100%);
+    isolation: isolate;
+}
+
+.contactform {
+    background: var(--blanc);
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    border-radius: var(--rayon);
+    box-shadow: 0 25px 60px -20px rgba(0, 0, 0, .35);
+}
+.contactform h3 { font-size: 1.15rem; margin-bottom: 24px; }
+
+/* --- Labels "flottants" ---
+   Le <label> est placé PAR-DESSUS le champ, comme un placeholder.
+   Quand le champ est focus OU rempli, le label monte et rétrécit.
+   Astuce : placeholder=" " (un espace) dans le HTML permet d'utiliser
+   :placeholder-shown pour savoir si le champ est vide. */
+.inputboite { position: relative; margin-bottom: 22px; }
+.inputboite input,
+.inputboite textarea {
+    width: 100%;
+    padding: 14px 12px;
+    font-family: inherit;
+    font-size: 16px;   /* ⚠️ sous 16px, l'iPhone zoome automatiquement sur le champ */
+    color: var(--texte);
+    border: 1.5px solid #c9cfdc;
+    border-radius: 8px;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.inputboite label {
+    position: absolute;
+    left: 12px; top: 14px;
+    color: #777;
+    pointer-events: none;   /* le clic traverse le label et va dans le champ */
+    background: var(--blanc);
+    padding: 0 4px;
+    transition: transform var(--transition), color var(--transition);
+    transform-origin: left;
+}
+.inputboite input:focus,
+.inputboite textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px rgba(251, 145, 31, .15);
+}
+/* "+" = le frère qui suit immédiatement (le label vient juste après le champ) */
+.inputboite input:focus + label,
+.inputboite input:not(:placeholder-shown) + label,
+.inputboite textarea:focus + label,
+.inputboite textarea:not(:placeholder-shown) + label {
+    transform: translateY(-24px) scale(.85);
+    color: var(--orange-fonce);
+}
+
+/* Champ en erreur (classe ajoutée par le JS) : bordure rouge + secousse */
+.inputboite.erreur input,
+.inputboite.erreur textarea { border-color: #d93b3b; animation: secouer .4s; }
+@keyframes secouer {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.form-msg { min-height: 1.4em; margin-bottom: 10px; font-size: 0.9rem; }
+.form-msg.ok { color: #1f8a4c; }
+.form-msg.ko { color: #d93b3b; }
+
+
+/* =====================================================================
+   16. PIED DE PAGE & BOUTON "RETOUR EN HAUT"
+   ===================================================================== */
+.copyright {
+    padding: 22px 20px;
+    border-top: 1px solid rgba(0, 0, 0, .08);
+    text-align: center;
+    font-size: 0.88rem;
+    color: #333;
+}
+.copyright a { color: var(--orange); text-decoration: none; font-weight: 600; font-style: italic; }
+
+.to-top {
+    position: fixed;
+    right: 16px; bottom: 16px;
+    width: 46px; height: 46px;
+    display: grid;
+    place-items: center;
+    background: var(--orange);
+    color: var(--blanc);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px -8px rgba(251, 145, 31, .8);
+    /* caché par défaut ; le JS ajoute .visible après 600px de scroll */
+    opacity: 0;
+    transform: translateY(20px) scale(.8);
+    pointer-events: none;   /* invisible = non cliquable */
+    transition: opacity var(--transition), transform var(--transition), background var(--transition);
+    z-index: 900;
+}
+.to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--orange-fonce); transform: translateY(-4px); }
+
+
+/* =====================================================================
+   17. ANIMATIONS AU SCROLL
+   ---------------------------------------------------------------------
+   Fonctionnement :
+   1) Tout élément avec la classe .reveal est caché et décalé au départ.
+   2) script.js "surveille" ces éléments (IntersectionObserver).
+   3) Quand l'un d'eux entre dans l'écran, le JS lui ajoute .visible
+      → la transition CSS le fait apparaître en glissant.
+
+   Le préfixe ".js" : la classe "js" est mise sur <html> par une petite
+   ligne de JavaScript dans le <head>. Si le JS est désactivé ou plante,
+   la classe n'existe pas et le contenu reste VISIBLE (sécurité).
+
+   data-reveal="left|right|zoom" dans le HTML choisit la direction.
+   --delai est une variable mise par le JS pour l'effet "cascade".
+   ===================================================================== */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    filter: blur(6px);            /* léger flou qui se dissipe → effet plus visible */
+    transition:
+        opacity 0.9s var(--ease),
+        transform 0.9s var(--ease),
+        filter 0.9s var(--ease);
+    transition-delay: var(--delai, 0s);   /* 0s si la variable n'est pas définie */
+}
+/* ⚠️ Sur mobile, "left" et "right" montent simplement (comme les autres).
+   Un élément décalé de 70px vers la droite sort de l'écran et ÉLARGIT la
+   page → le téléphone dézoome et le burger disparaît hors champ !
+   Le glissement latéral est activé seulement sur grand écran (≥ 900px). */
+.js .reveal[data-reveal="zoom"]  { transform: scale(.8); }
+
+@media (min-width: 900px) {
+    .js .reveal[data-reveal="left"]  { transform: translateX(-70px); }
+    .js .reveal[data-reveal="right"] { transform: translateX(70px); }
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+
+/* =====================================================================
+   18. RESPONSIVE
+   ---------------------------------------------------------------------
+   Points de rupture ("breakpoints") utilisés :
+     • max-height 500px + paysage → téléphone tourné à l'horizontale
+     • ≥ 600px  → grands téléphones / petites tablettes
+     • ≥ 900px  → tablettes paysage / petits ordinateurs
+     • ≥ 1100px → ordinateurs (menu horizontal, plus de burger)
+   ===================================================================== */
+
+/* --- Téléphone en PAYSAGE (écran très bas) ---
+   Problème : l'écran ne fait que ~360px de haut ; le texte passait sur
+   ton visage et les boutons étaient coupés.
+   Solution : on assombrit toute l'image et on réduit les tailles, pour
+   que le texte reste lisible même s'il passe devant la photo. */
+@media (max-height: 500px) and (orientation: landscape) {
+    .banniere {
+        min-height: auto;
+        padding: calc(var(--header-h) + 16px) 20px 30px;
+        gap: 18px;
+    }
+    .banniere::before { background-position: center 30%; }
+    .banniere::after { background: rgba(5, 25, 55, .7); }
+    .hero-title { font-size: 1.6rem; }
+    .hero-role { margin: 6px 0; }
+    .hero-text { font-size: 0.9rem; }
+    .scroll-down { display: none; }
+}
+
+/* --- ≥ 600px --- */
+@media (min-width: 600px) {
+    .container { padding: 0 32px; }
+
+    /* Expérience : la durée repasse à gauche du titre */
+    .list-card { flex-direction: row; gap: 15px; }
+    .list-card .exp { flex: 0 0 82px; padding-top: 1px; }
+
+    /* Cartes : 2 colonnes, chiffre à gauche du texte */
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .card { flex-direction: row; text-align: left; justify-content: center; gap: 18px; }
+
+    .contenu-ref { grid-template-columns: repeat(2, 1fr); max-width: 720px; }
+    .contactform { padding: 46px 40px; }
+    .img-arm { max-width: 340px; }
+}
+
+/* --- ≥ 900px --- */
+@media (min-width: 900px) {
+    .section { padding: 100px 0; }
+
+    /* Les grilles passent à 2 colonnes côte à côte */
+    .grid-2 { grid-template-columns: 1fr 1fr; gap: 60px; }
+    .passion .grid-2 { grid-template-columns: 1.3fr 1fr; }
+
+    /* Timeline horizontale : 4 colonnes, ligne en haut */
+    .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 50px 0 0;
+    }
+    .timeline::before,
+    .timeline::after {
+        left: 0; right: 0; top: 57px; bottom: auto;
+        width: 100%; height: 2px;
+    }
+    .timeline::after { transform: scaleX(0); transform-origin: left; }
+    .timeline.dessinee::after { transform: scaleX(1); }
+    .timeline li { padding: 40px 0 0; text-align: center; }
+    .timeline .point { left: 50%; top: 0; transform: translateX(-50%); }
+
+    /* Contact : on remet l'image d'enveloppes, avec un voile blanc */
+    .contact { background: url(./images/mail2.png) center / cover no-repeat; }
+    .contact::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, .55);
+        z-index: -1;
+    }
+
+    .banniere { padding-bottom: 100px; }
+    .btn { padding: 14px 28px; font-size: 0.95rem; letter-spacing: 2px; }
+    .hero-actions { max-width: none; width: auto; }
+    .hero-actions .btn { flex: none; padding: 14px 28px; letter-spacing: 2px; }
+    .hero-actions .btn:hover { letter-spacing: 4px; }
+}
+
+/* --- ≥ 1100px : ordinateur --- */
+@media (min-width: 1100px) {
+    :root { --header-h: 74px; }
+    header { padding: 0 5%; }
+
+    /* Sur ordinateur, on peut se permettre un header semi-transparent
+       avec flou (backdrop-filter). ⚠️ On ne le met PAS sur mobile : il
+       "emprisonne" les éléments position:fixed enfants (le menu burger). */
+    header.sticky {
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .burger { display: none; }
+
+    /* Le menu redevient une simple ligne horizontale dans le header */
+    .navbar {
+        position: static;
+        flex-direction: row;
+        background: none;
+        transform: none;
+        visibility: visible;
+        gap: 30px;
+        transition: none;
+    }
+    .navbar ul { flex-direction: row; gap: 26px; }
+    .navbar li, .navbar .btn-consult { opacity: 1; transform: none; }
+    .btn-consult { margin: 0; }
+
+    .navbar .nav-link { color: var(--blanc); font-size: 0.95rem; }
+    header.sticky .navbar .nav-link { color: #000; }
+    header .navbar .nav-link:hover,
+    header .navbar .nav-link.actif { color: var(--orange); }
+
+    .contenu-ref { grid-template-columns: repeat(4, 1fr); max-width: none; }
+    .img-arm { max-width: 400px; }
+}
+
+
+/* =====================================================================
+   19. ACCESSIBILITÉ
+   ---------------------------------------------------------------------
+   Certaines personnes (vertiges, épilepsie…) demandent à leur téléphone
+   de "réduire les animations". On respecte ce réglage en coupant tout.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .js .reveal { opacity: 1; transform: none; filter: none; }
 }
