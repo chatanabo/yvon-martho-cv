@@ -375,6 +375,11 @@
                     <textarea id="message" name="message" placeholder=" " rows="5" required></textarea>
                     <label for="message">Message</label>
                 </div>
+                <!-- Piège à robots (anti-spam Web3Forms) : cette case est cachée.
+                     Un humain ne la voit pas donc ne la coche jamais ; les robots
+                     qui remplissent tout la cochent, et leur message est rejeté. -->
+                <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <p class="form-msg" id="form-msg" role="status"></p>
                 <button type="submit" class="btn btn-orange btn-full">Envoyer</button>
             </form>

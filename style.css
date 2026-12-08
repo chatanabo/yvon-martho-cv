@@ -1013,6 +1013,10 @@ html:not(.js) .titre-sections::after { transform: scaleX(1); }
 .form-msg { min-height: 1.4em; margin-bottom: 10px; font-size: 0.9rem; }
 .form-msg.ok { color: #1f8a4c; }
 .form-msg.ko { color: #d93b3b; }
+/* Piège à robots du formulaire : invisible pour les humains */
+.contactform .botcheck { display: none; }
+/* Bouton désactivé pendant l'envoi : grisé, curseur "attente" */
+.contactform button:disabled { opacity: 0.6; cursor: wait; }
 
 
 /* =====================================================================

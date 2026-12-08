@@ -274,28 +274,55 @@ if (animationsReduites) {
 
 
 /* ---------------------------------------------------------------------
-   8. FORMULAIRE DE CONTACT
+   8. FORMULAIRE DE CONTACT (envoi direct avec Web3Forms)
    GitHub Pages n'héberge que des fichiers "statiques" : il n'y a pas de
-   serveur pour envoyer un email. Solution simple : on ouvre la messagerie
-   du visiteur (lien "mailto:") avec le message déjà rempli.
-   (Pour un vrai envoi sans messagerie, tu pourras plus tard essayer un
-   service gratuit comme Formspree.)
+   serveur pour envoyer un email. On confie donc l'envoi à Web3Forms,
+   un service gratuit : notre page lui envoie les champs du formulaire
+   (requête "fetch"), et LUI t'envoie le mail dans ta boîte.
+   Le visiteur reste sur ton site et voit "Message envoyé !".
    --------------------------------------------------------------------- */
 
-// 👉 Remplace par l'adresse où tu veux recevoir les messages.
+// 👉 Ta clé Web3Forms (reçue par mail sur web3forms.com).
+//    Cette clé peut être publique sans risque : elle permet seulement
+//    d'ENVOYER des messages vers ton adresse, pas de lire ta boîte.
+const WEB3FORMS_CLE = '524f27cf-adff-42e5-be2a-313a9da64ebd';
+
+// Adresse de secours : si la clé n'est pas encore mise ou si Web3Forms
+// ne répond pas, on retombe sur l'ancienne méthode (ouvrir la messagerie).
 const EMAIL_CONTACT = 'blacksonyvon@gmail.com';
 
-const form = document.getElementById('contactform');
-const msg  = document.getElementById('form-msg');
+const form   = document.getElementById('contactform');
+const msg    = document.getElementById('form-msg');
+const bouton = form.querySelector('button[type="submit"]');
 
-form.addEventListener('submit', e => {
+// Petite fonction pour afficher un message sous le formulaire.
+// type = 'ok' (vert) ou 'ko' (rouge), comme les classes du CSS.
+function afficher(texte, type) {
+    msg.textContent = texte;
+    msg.className = `form-msg ${type}`;
+}
+
+// Ancienne méthode, gardée en secours : ouvre l'application mail du visiteur.
+function envoyerParMessagerie(nom, email, message) {
+    // encodeURIComponent transforme les espaces, accents, retours à la ligne…
+    // en caractères autorisés dans une URL.
+    const sujet = encodeURIComponent(`Contact depuis le site – ${nom}`);
+    const corps = encodeURIComponent(`${message}\n\n${nom}\n${email}`);
+    window.location.href = `mailto:${EMAIL_CONTACT}?subject=${sujet}&body=${corps}`;
+    afficher("Votre messagerie va s'ouvrir avec le message prêt à envoyer. Merci !", 'ok');
+}
+
+// "async" permet d'utiliser "await" dedans : on ATTEND la réponse de
+// Web3Forms avant de continuer, sans bloquer le reste de la page.
+form.addEventListener('submit', async e => {
     // Par défaut, un formulaire recharge la page à l'envoi : on l'en empêche.
     e.preventDefault();
 
     let valide = true;
 
-    // On vérifie chaque champ
-    form.querySelectorAll('input, textarea').forEach(champ => {
+    // On vérifie chaque champ OBLIGATOIRE ([required]).
+    // (Le piège à robots "botcheck" n'est pas obligatoire : il est ignoré ici.)
+    form.querySelectorAll('[required]').forEach(champ => {
         const boite = champ.closest('.inputboite');   // le parent le plus proche avec cette classe
         // checkValidity() utilise les règles HTML : required, type="email"…
         const ok = champ.checkValidity() && champ.value.trim() !== '';
@@ -304,27 +331,63 @@ form.addEventListener('submit', e => {
     });
 
     if (!valide) {
-        msg.textContent = 'Merci de remplir correctement tous les champs.';
-        msg.className = 'form-msg ko';
+        afficher('Merci de remplir correctement tous les champs.', 'ko');
         return;   // on s'arrête là
     }
 
-    // encodeURIComponent transforme les espaces, accents, retours à la ligne…
-    // en caractères autorisés dans une URL.
-    const nom   = form.nom.value.trim();
-    const sujet = encodeURIComponent(`Contact depuis le site – ${nom}`);
-    const corps = encodeURIComponent(`${form.message.value.trim()}\n\n${nom}\n${form.email.value.trim()}`);
+    const nom     = form.nom.value.trim();
+    const email   = form.email.value.trim();
+    const message = form.message.value.trim();
 
-    // Ouvre l'application mail du visiteur
-    window.location.href = `mailto:${EMAIL_CONTACT}?subject=${sujet}&body=${corps}`;
+    // Pas encore de clé ? On utilise la méthode de secours.
+    if (WEB3FORMS_CLE === 'COLLE_TA_CLE_ICI') {
+        envoyerParMessagerie(nom, email, message);
+        form.reset();
+        return;
+    }
 
-    msg.textContent = "Votre messagerie va s'ouvrir avec le message prêt à envoyer. Merci !";
-    msg.className = 'form-msg ok';
-    form.reset();   // vide le formulaire
+    // Pendant l'envoi : on désactive le bouton pour éviter les doubles clics.
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi en cours…';
+    afficher('', '');
+
+    try {
+        // fetch() envoie une requête HTTP à Web3Forms.
+        // method POST = on ENVOIE des données ; body = les données en JSON.
+        const reponse = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+                access_key: WEB3FORMS_CLE,
+                subject: `Nouveau message depuis ton site – ${nom}`,   // objet du mail que tu recevras
+                from_name: 'Site Yvon Martho',
+                name: nom,
+                email: email,          // Web3Forms le met en "Répondre à" : tu réponds directement au visiteur
+                message: message,
+                botcheck: form.botcheck.checked   // case invisible : cochée = robot → rejeté
+            })
+        });
+        const resultat = await reponse.json();   // Web3Forms répond { success: true/false, message: "…" }
+
+        if (resultat.success) {
+            afficher('Merci ! Votre message a bien été envoyé, je vous réponds très vite.', 'ok');
+            form.reset();   // vide le formulaire
+        } else {
+            // Web3Forms a refusé (clé invalide, spam…) : on propose la messagerie.
+            afficher("L'envoi a échoué. Réessayez, ou écrivez-moi à " + EMAIL_CONTACT, 'ko');
+        }
+    } catch (erreur) {
+        // On arrive ici si le réseau est coupé ou si Web3Forms ne répond pas.
+        afficher("Problème de connexion. Réessayez, ou écrivez-moi à " + EMAIL_CONTACT, 'ko');
+    } finally {
+        // "finally" s'exécute dans tous les cas : on réactive le bouton.
+        bouton.disabled = false;
+        bouton.textContent = 'Envoyer';
+    }
 });
 
 // Dès qu'on retape dans un champ en erreur, on enlève le rouge
-form.querySelectorAll('input, textarea').forEach(champ =>
+form.querySelectorAll('[required]').forEach(champ =>
     champ.addEventListener('input', () => champ.closest('.inputboite').classList.remove('erreur'))
 );
 
